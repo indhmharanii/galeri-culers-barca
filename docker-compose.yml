@@ -1,0 +1,50 @@
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:?RUSTFS_ACCESS_KEY belum diatur}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:?RUSTFS_SECRET_KEY belum diatur}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_BOOTSTRAP_ENDPOINT: http://127.0.0.1:9000
+      RUSTFS_BOOTSTRAP_TIMEOUT: "120"
+    volumes:
+      - rustfs-data:/data
+      - ./rustfs/bootstrap:/etc/rustfs/bootstrap:ro
+    ports:
+      - "127.0.0.1:9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "100.107.97.76:8091:8090"
+    volumes:
+      - cules-data:/app/data-app
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8090/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  rustfs-data:
+    external: true
+    name: cules-rustfs-data
+  cules-data:
+    external: true
+    name: cules-data
