@@ -6,7 +6,32 @@
 
     const app = express();
 require('./lib/auth')(app, { brand: 'Cules Not Decul', warna: '#a50044', slogan: 'Arsip foto nobar dan laporan laga komunitas Cules Not Decul. Musim 2025/26: Barca juara LaLiga, Madrid sibuk mengurus berkas Negreira.', loginBg: 'repeating-linear-gradient(90deg,#a50044 0 80px,#004d98 80px 160px)', aksi: {'/unggah':'Mengunggah berkas'} });
-    const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
+    const path = require('path');
+
+const tipeFileDiizinkan = {
+  '.pdf': 'application/pdf',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp'
+};
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 10 * 1024 * 1024
+  },
+  fileFilter: (req, file, cb) => {
+    const ekstensi = path.extname(file.originalname).toLowerCase();
+    const mimeValid = tipeFileDiizinkan[ekstensi] === file.mimetype;
+
+    if (!mimeValid) {
+      return cb(new Error('Tipe file tidak diizinkan. Gunakan PDF, JPG, JPEG, PNG, atau WebP.'));
+    }
+
+    cb(null, true);
+  }
+});
     app.use(express.urlencoded({ extended: true }));
     app.use(express.static(__dirname + '/public'));
     const PORT = process.env.PORT || 8090;
@@ -55,25 +80,100 @@ Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real
     });
 
     app.post('/unggah', upload.single('berkas'), async (req, res) => {
-      try {
-        const kode = (req.body.kode || 'X').replace(/[^A-Za-z0-9-]/g, '');
-        const nama = (req.body.nama || '-').replace(/[^A-Za-z0-9 ]/g, '').replace(/ /g, '_');
-        const asli = req.file.originalname.replace(/[^A-Za-z0-9._]/g, '_');
-        await simpan(`laga/${kode}/${req.body.jenis}~${nama}~${Date.now()}_${asli}`, req.file.buffer, req.file.mimetype);
-        res.redirect('/?ok=1');
-      } catch (e) {
-        res.status(500).send(halaman(`<h1>Gagal menyimpan</h1><div class="note err">${esc(e.name || '')}: ${esc(e.message)}</div><a href="/">&larr; Kembali</a>`));
-      }
-    });
+  try {
+    const kategoriDiizinkan = [
+      'El Clasico',
+      'LaLiga',
+      'Liga Champions',
+      'Nobar'
+    ];
+
+    if (!req.file) {
+      return res.status(400).send(
+        halaman('<h1>Upload gagal</h1><div class="note err">Silakan pilih berkas terlebih dahulu.</div><a href="/">Kembali</a>')
+      );
+    }
+
+    const kode = (req.body.kode || '').replace(/[^A-Za-z0-9-]/g, '');
+    const nama = (req.body.nama || '')
+      .replace(/[^A-Za-z0-9 ]/g, '')
+      .trim()
+      .replace(/\s+/g, '_');
+
+    const jenis = req.body.jenis;
+
+    if (!kode || !nama) {
+      return res.status(400).send(
+        halaman('<h1>Upload gagal</h1><div class="note err">Kode laga dan judul wajib diisi dengan benar.</div><a href="/">Kembali</a>')
+      );
+    }
+
+    if (!kategoriDiizinkan.includes(jenis)) {
+      return res.status(400).send(
+        halaman('<h1>Upload gagal</h1><div class="note err">Kategori pertandingan tidak valid.</div><a href="/">Kembali</a>')
+      );
+    }
+
+    const asli = require('path')
+      .basename(req.file.originalname)
+      .replace(/[^A-Za-z0-9._-]/g, '_');
+
+    const key = `laga/${kode}/${jenis}~${nama}~${Date.now()}_${asli}`;
+
+    await simpan(key, req.file.buffer, req.file.mimetype);
+
+    res.redirect('/?ok=1');
+
+  } catch (e) {
+    res.status(500).send(
+      halaman(`<h1>Gagal menyimpan</h1><div class="note err">${esc(e.name || '')}: ${esc(e.message)}</div><a href="/">Kembali</a>`)
+    );
+  }
+});
 
     app.get('/unduh', async (req, res) => {
-      try {
-        const o = await ambil(req.query.key);
-        res.setHeader('Content-Type', o.ContentType || 'application/octet-stream');
-        res.setHeader('Content-Disposition', `attachment; filename="${req.query.key.split('_').pop()}"`);
-        o.Body.pipe(res);
-      } catch (e) { res.status(404).send('Berkas tidak ditemukan'); }
-    });
+  try {
+    const key = req.query.key;
+
+    if (
+      typeof key !== 'string' ||
+      !/^laga\/[A-Za-z0-9-]+\/[A-Za-z0-9 ]+~[A-Za-z0-9_]+~\d+_[A-Za-z0-9._-]+$/.test(key)
+    ) {
+      return res.status(400).send('Permintaan unduhan tidak valid');
+    }
+
+    const o = await ambil(key);
+    const namaFile = path.basename(key).replace(/^\d+_/, '');
+
+    res.setHeader('Content-Type', o.ContentType || 'application/octet-stream');
+    res.setHeader('Content-Disposition', `attachment; filename="${namaFile}"`);
+
+    o.Body.pipe(res);
+  } catch (e) {
+    res.status(404).send('Berkas tidak ditemukan');
+  }
+});
 
     app.get('/health', (req, res) => res.json({ status: 'ok', host: os.hostname() }));
-    app.listen(PORT, HOST, () => console.log(`Cules Not Decul berjalan di http://${HOST}:${PORT}`));
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).send(
+        halaman('<h1>Upload gagal</h1><div class="note err">Ukuran file terlalu besar. Maksimal 10 MB.</div><a href="/">Kembali</a>')
+      );
+    }
+
+    return res.status(400).send(
+      halaman('<h1>Upload gagal</h1><div class="note err">Terjadi kesalahan saat mengunggah file.</div><a href="/">Kembali</a>')
+    );
+  }
+
+  if (err) {
+    return res.status(400).send(
+      halaman(`<h1>Upload gagal</h1><div class="note err">${esc(err.message || 'Format file tidak diizinkan.')}</div><a href="/">Kembali</a>`)
+    );
+  }
+
+  next();
+});    
+app.listen(PORT, HOST, () => console.log(`Cules Not Decul berjalan di http://${HOST}:${PORT}`));
