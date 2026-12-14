@@ -52,6 +52,8 @@ Tanggal Pengerjaan: 13 Desember 2026
 | 3 | `7099f1f` | Memperbaiki validasi upload dan keamanan download |
 | 4 | `f5591b5` | Menambahkan Dockerfile dan dokumentasi deployment |
 | 5 | `061df08` | Memperkuat autentikasi dan konfigurasi deployment RustFS |
+| 6 | `775cef7` | Mendokumentasikan perbaikan bug dan bukti pengujian |
+| 7 | `84b3a86` | Memperbarui dokumentasi hasil pengujian bug |
 
 ### Kendala
 - Perlu memastikan konfigurasi penyimpanan dan aplikasi tetap berjalan setelah container direstart.
