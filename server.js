@@ -74,7 +74,7 @@ Barca 3&ndash;2 Real Madrid &middot; Supercopa, Jan 2026<br>Barca 2&ndash;0 Real
           <div><label>Kode Laga</label><input name="kode" placeholder="CLA-2026-05" required></div>
           <div><label>Judul</label><input name="nama" required></div>
           <div><label>Kategori</label><select name="jenis"><option>El Clasico</option><option>LaLiga</option><option>Liga Champions</option><option>Nobar</option></select></div>
-          <div><label>Berkas (PDF/gambar, maks 10 MB)</label><input type="file" name="berkas" accept=".pdf,image/*" required></div>
+          <div><label>Berkas (PDF/gambar, maks 60 MB)</label><input type="file" name="berkas" accept=".pdf,image/*" required></div>
         </div><button>Simpan</button></fieldset></form>
         <table><tr><th>Kode Laga</th><th>Judul</th><th>Kategori</th><th>Diunggah</th><th>Ukuran</th><th></th></tr>${baris}</table>`));
     });
@@ -159,7 +159,7 @@ app.use((err, req, res, next) => {
   if (err instanceof multer.MulterError) {
     if (err.code === 'LIMIT_FILE_SIZE') {
       return res.status(413).send(
-        halaman('<h1>Upload gagal</h1><div class="note err">Ukuran file terlalu besar. Maksimal 10 MB.</div><a href="/">Kembali</a>')
+        halaman('<h1>Upload gagal</h1><div class="note err">Ukuran file terlalu besar. Maksimal 60 MB.</div><a href="/">Kembali</a>')
       );
     }
 
