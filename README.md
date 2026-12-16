@@ -39,20 +39,20 @@ Lihat `.env.example`. Nilai asli tidak boleh masuk repository.
 
 ## Menghentikan dan memulihkan
 
-~~
+~~~
 docker compose down
 docker compose up -d
-~~
+~~~
 
 Jangan pakai `-v`. Data ada di volume bernama dan tetap aman.
 
 ## Backup dan restore
 
-~~
+~~~
 docker compose cp rustfs:/data/arsip-culers ~/backup-bucket/
 docker compose cp "$HOME/backup-bucket/arsip-culers/laga/KODE/NAMA-OBJEK" rustfs:/data/arsip-culers/laga/KODE/
 docker compose restart rustfs
-~~
+~~~
 
 ## Pembatasan unggah
 Tipe: PDF, JPG, JPEG, PNG, WebP. Ukuran maksimal 60 MB.
