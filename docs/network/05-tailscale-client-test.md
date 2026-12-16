@@ -59,3 +59,23 @@ Peringatan tersebut menunjukkan Tailscale mengalami kendala menjangkau DNS serve
 ## Kesimpulan
 
 Pengujian menunjukkan bahwa perangkat Windows dapat terhubung kembali setelah Tailscale diputus dan diaktifkan ulang. Pengujian ini membantu memastikan konektivitas jaringan tetap dapat digunakan setelah koneksi dipulihkan. Peringatan DNS juga dicatat sebagai kendala yang perlu diperhatikan dalam pengelolaan jaringan.
+
+## Pengujian Tambahan pada 14 Desember 2026
+
+Pengujian tambahan dilakukan untuk memastikan aplikasi hanya dapat diakses melalui jaringan Tailscale.
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Mengakses `http://100.107.97.76:8090` melalui perangkat kedua | Berhasil |
+| 2 | Mengakses `http://192.168.1.118:8090` melalui perangkat kedua | Tidak dapat diakses |
+| 3 | Memutus dan mengaktifkan kembali Tailscale pada perangkat kedua | Berhasil |
+| 4 | Mengakses aplikasi setelah Tailscale tersambung kembali | Berhasil |
+| 5 | Memeriksa endpoint `http://100.107.97.76:8090/health` | Berhasil (HTTP 200 OK) |
+
+Respons endpoint health check:
+
+```json
+{"status":"ok","host":"6260d872574b"}
+## Kesimpulan Pengujian Tambahan
+
+Aplikasi dapat diakses melalui alamat IP Tailscale, sedangkan akses melalui alamat IP LAN tidak berhasil. Setelah koneksi Tailscale pada perangkat kedua diputus dan diaktifkan kembali, aplikasi dapat diakses lagi. Endpoint health check juga menunjukkan bahwa aplikasi berjalan dengan status `ok`.

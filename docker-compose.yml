@@ -28,7 +28,7 @@ services:
     env_file:
       - .env
     ports:
-      - "100.107.97.76:8091:8090"
+      - "100.107.97.76:8090:8090"
     volumes:
       - cules-data:/app/data-app
     depends_on:
