@@ -61,17 +61,31 @@ Tanggal Pengerjaan: 13 Desember 2026
 
 ---
 
-## 3. Besse Gustina
+## 3. Besse Agustina
 **Peran: Testing dan Dokumentasi**
 
-### Pekerjaan
-Belum dicatat. Pekerjaan dan hasil pengujian akan ditambahkan setelah pelaksanaan dan verifikasi.
+### Pekerjaan yang Diselesaikan
+- Menyusun rencana pengujian terstruktur (`docs/testing/01-test-plan.md`) mencakup skenario T01 hingga T14 serta pengukuran waktu unggah.
+- Melakukan pengujian fungsional unggah berkas valid (1 MB, 10 MB, 50 MB, foto JPG ≥ 3 MB, dan laporan PDF) serta pengujian penolakan tipe berkas terlarang (`.txt`) dan ukuran berlebih (65 MB / `HTTP 413`).
+- Menguji unduhan serta integritas berkas lintas perangkat menggunakan Windows dan iPhone (Tailscale aktif) serta memverifikasi pemblokiran akses tanpa Tailscale (`ERR_CONNECTION_TIMED_OUT`).
+- Menguji ketahanan data (*data persistence*) pada siklus `docker compose restart`, `docker compose down` lalu `up -d`, dan pencadangan (*backup*) serta pemulihan (*restore*) objek bucket RustFS.
+- Mengumpulkan dan mengunggah seluruh bukti pengujian teks dan tangkapan layar ke direktori `bukti/`.
 
 ### Commit
-Belum dicatat.
+| No. | Hash Commit | Keterangan |
+|---|---|---|
+| 1 | `04c9d30` | Dokumentasi perbaikan bug dan bukti pengujian awal |
+| 2 | `9c6b895` | Penyusunan rencana pengujian terstruktur (`01-test-plan.md`) |
+| 3 | `eaf04d3` | Bukti pengujian waktu unggah valid dan penolakan batas 60 MB |
+| 4 | `9001c04` | Bukti pengujian peran Tailscale dan pembaruan catatan ACL |
+| 5 | `17ec5fe` | Bukti backup bucket dan verifikasi jumlah objek |
+| 6 | `b7212e4` | Bukti penghapusan dan pemulihan (`restore`) objek dari backup |
+| 7 | `2a148cb` | Unggah seluruh bukti tangkapan layar pengujian ke folder `bukti/` |
 
 ### Kendala
-Belum dicatat.
+- Pengukuran waktu unggah awal sempat tidak valid karena request belum menyertakan cookie sesi (dialihkan ke `/login`), sehingga pengujian diulang setelah login aktif.
+- Aplikasi tidak memiliki tombol hapus objek pada antarmuka web maupun panel admin, sehingga simulasi penghapusan objek saat uji *restore* dilakukan langsung pada volume container.
+- Perangkat uji Poco mengalami kedaluwarsa kunci Tailscale sehingga pengujian lintas perangkat dilakukan bergantian menggunakan iPhone.
 
 ---
 
