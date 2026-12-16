@@ -19,7 +19,7 @@ const tipeFileDiizinkan = {
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 10 * 1024 * 1024
+    fileSize: 60 * 1024 * 1024
   },
   fileFilter: (req, file, cb) => {
     const ekstensi = path.extname(file.originalname).toLowerCase();
