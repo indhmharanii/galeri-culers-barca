@@ -1,0 +1,2 @@
+file-10mb: HTTP 302, waktu 0.002148s
+file-50mb: HTTP 302, waktu 0.001547s
