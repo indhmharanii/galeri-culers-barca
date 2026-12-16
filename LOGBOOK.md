@@ -79,3 +79,18 @@ Belum dicatat.
 Setiap anggota wajib memiliki minimal lima commit bermakna.
 Hash commit di atas merupakan commit yang telah tercatat pada repository.
 Pekerjaan yang belum dilaksanakan atau belum diverifikasi tidak dicatat sebagai pekerjaan selesai.
+
+---
+
+## Catatan Harian
+
+| Tanggal | Nama | Yang dikerjakan | Kendala | Commit |
+|---|---|---|---|---|
+| 13-12-2026 | (lihat bagian per anggota di atas) | Netplan, UFW, Tailscale, Dockerfile, perbaikan bug awal | - | `902e83b` s.d. `061df08` |
+| 14-12-2026 | Besse Agustina | Dokumentasi bug fix dan bukti pengujian | - | `04c9d30`, `775cef7`, `84b3a86`, `3ddd28b` |
+| 15-12-2026 | - | Tidak ada commit | - | - |
+| 16-12-2026 | Indah Maharani Husnul | Topologi jaringan dan compose; `.env.example`; batas upload 60 MB; rencana uji | Warning identitas git belum diatur | `f3b8222`, `28ea7b6`, `18cfead`, `721bb9f`, `9c6b895` |
+| 16-12-2026 | Indah Maharani Husnul | IP statis di enp0s3 (192.168.1.200/24, gateway 192.168.1.1), bukti setelah reboot | enp0s3 semula DHCP; cloud-init bisa menimpa netplan, jadi dimatikan | `bc578d9` |
+| 16-12-2026 | Indah Maharani Husnul | Reboot server: container naik dan healthy, tapi port 8090 tidak terpublikasi. Dibuat override Docker dan unit systemd yang menunggu IP Tailscale lalu membuat ulang app. Terbukti pada reboot ketiga | Bukti `t13-reboot2.txt` justru menunjukkan kegagalan (PORTS kosong); penyebab pasti masih dugaan | `5e8ff57`, `cbfdcfb`, `829d421` |
+| 16-12-2026 | Besse Agustina | Uji upload ukuran 1/10/50 MB (berhasil) dan 65 MB (ditolak 413); uji peran Tailscale manager vs member | Uji awal salah karena belum login (redirect ke /login), hasilnya tidak valid dan diberi catatan; Poco kedaluwarsa sehingga iPhone dipakai bergantian | `eaf04d3`, `4c36cf4`, `9001c04` |
+| 16-12-2026 | Besse Agustina | Uji restart container, down lalu up (8 objek tetap), backup bucket, hapus satu objek lalu restore | Aplikasi tidak punya fitur hapus objek, jadi penghapusan dilakukan langsung di volume; push sempat gagal karena DNS sesaat | `0300f7c`, `1e19595`, `17ec5fe`, `b7212e4` |
