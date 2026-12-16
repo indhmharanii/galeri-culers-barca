@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 37
+ETag: W/"25-stOl1Sh6FgN9XUBtMrQ5TKu4f34"
+Date: Wed, 16 Dec 2026 04:59:21 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"status":"ok","host":"6dac2fa2cf42"}
