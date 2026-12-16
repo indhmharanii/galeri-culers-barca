@@ -1,0 +1,4 @@
+file-1mb: HTTP 302, Location: http://100.107.97.76:8090/?ok=1, waktu 0.050008s
+file-10mb: HTTP 302, Location: http://100.107.97.76:8090/?ok=1, waktu 0.215145s
+file-50mb: HTTP 302, Location: http://100.107.97.76:8090/?ok=1, waktu 0.835243s
+file-65mb: HTTP 413, Location: , waktu 0.426573s
