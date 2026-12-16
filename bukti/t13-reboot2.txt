@@ -1,0 +1,5 @@
+Wed Dec 16 05:14:35 AM UTC 2026
+NAME                           IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+galeri-culers-barca-app-1      galeri-culers-barca-app   "docker-entrypoint.s…"   app       25 minutes ago   Up 27 seconds (healthy)   
+galeri-culers-barca-rustfs-1   rustfs/rustfs:latest      "/etc/rustfs/entrypo…"   rustfs    2 days ago       Up 27 seconds (healthy)   9000/tcp, 127.0.0.1:9001->9001/tcp
+
