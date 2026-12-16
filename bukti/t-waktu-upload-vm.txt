@@ -1,2 +1,3 @@
 file-10mb: HTTP 302, waktu 0.002148s
 file-50mb: HTTP 302, waktu 0.001547s
+CATATAN: hasil tidak valid. Request dialihkan ke /login karena belum login. Jangan dipakai di laporan. Lihat t-waktu-upload-valid.txt

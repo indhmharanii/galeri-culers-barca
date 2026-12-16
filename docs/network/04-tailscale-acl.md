@@ -56,7 +56,7 @@ Berikut konfigurasi kebijakan akses yang digunakan:
 Perangkat yang digunakan:
 - Ubuntu Server sebagai `tag:server`.
 - Windows sebagai `tag:manager`.
-- iPhone sebagai `tag:member`.
+- iPhone sebagai `tag:manager` (diuji bergantian dengan `tag:member`); Poco tidak dipakai karena kunci Tailscale kedaluwarsa.
 
 Pengujian dilakukan untuk memastikan kebijakan akses diterapkan sesuai peran perangkat. Perangkat manager berhasil mengakses layanan server, sedangkan akses perangkat member ke layanan tersebut tidak berhasil.
 
