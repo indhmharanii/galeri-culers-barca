@@ -1,4 +1,4 @@
-# Dokumentasi Perbaikan Bug Member 2
+# Dokumentasi Perbaikan Bug Member 2 & 3
 
 ## 1. Tujuan
 
