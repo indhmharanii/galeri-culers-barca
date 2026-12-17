@@ -24,3 +24,22 @@
 | 1 MB | 0,050 | — |
 | 10 MB | 0,215 | — |
 | 50 MB | 0,835 | — |
+
+## Tantangan Tambahan (Opsional)
+
+### 1. Pemantauan Sederhana (`/health` tiap menit)
+- **Skrip:** `~/galeri-culers-barca/monitor-health.sh` (dijadwalkan via `crontab` setiap menit).
+- **Bukti log:** `bukti/health-monitor.log`
+- **Hasil:** Tercatat otomatis setiap menit:
+  - `[2026-12-17 12:41:50] OK (HTTP 200)` (uji manual)
+  - `[2026-12-17 12:42:01] OK (HTTP 200)`
+  - `[2026-12-17 12:43:01] OK (HTTP 200)`
+  - `[2026-12-17 12:44:01] OK (HTTP 200)`
+  - `[2026-12-17 12:45:01] OK (HTTP 200)`
+
+### 2. HTTPS di Tailnet (`tailscale serve`)
+- **URL HTTPS privat:** `https://60200124072.taile3e31e.ts.net` (`tailnet only`)
+- **Target proxy:** `http://100.107.97.76:8090`
+- **Hasil uji:** `HTTP/2 200` dengan respons `{"status":"ok","host":"e145f461d9d7"}`
+- **Bukti log:** `bukti/https-tailscale-serve.txt`
+- **Manfaat:** Menambahkan enkripsi TLS otomatis di lapisan aplikasi (browser menampilkan koneksi aman tanpa peringatan *Not Secure*), menjaga layanan tetap privat di dalam *tailnet*, serta memudahkan akses menggunakan domain `.ts.net` tanpa menghafal IP/port.
